@@ -1,11 +1,5 @@
-"""Passe slides virando a cabeça (versão fluida). Sair: tecla q ou Ctrl+C.
-
-O vídeo roda no laço principal; a IA roda em outra thread, sempre no quadro
-mais recente. Assim os quadros antigos são descartados em vez de formar fila.
-"""
 import threading
 import time
-
 import cv2
 import numpy as np
 import pyautogui
@@ -14,14 +8,14 @@ from uniface.detection import RetinaFace
 from uniface.draw import draw_head_pose
 from uniface.headpose import HeadPose
 
-LIMIAR = 20        # graus de giro para trocar de slide
-CENTRO = 8         # precisa voltar para perto do centro antes do próximo comando
-CONFIRMAR = 2      # análises seguidas para confirmar o gesto
-INVERTER = False   # mude para True se os lados ficarem trocados
+LIMIAR = 20        
+CENTRO = 8         
+CONFIRMAR = 2      
+INVERTER = False 
 
-pyautogui.PAUSE = 0  # remove a pausa de 0,1 s após cada tecla
+pyautogui.PAUSE = 0 
 
-# modelos leves e detecção em resolução menor
+# modelos leves
 detector = RetinaFace(model_name=RetinaFaceWeights.MNET_025, input_size=(320, 320))
 head_pose = HeadPose(model_name=HeadPoseWeights.MOBILENET_V3_SMALL)
 
